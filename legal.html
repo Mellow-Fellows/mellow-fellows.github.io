@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal notice &amp; Privacy — Mellow Fellows</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1526">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --bg-deep: #0A101D; --bg-page: #0E1526; --bg-raised: #161F33; --bg-surface: #1D273E;
+  --line: #2A3550; --line-strong: #5E6A88;
+  --text: #FBEBCD; --text-muted: #B7B0A0; --text-subtle: #948F7E;
+  --night: #0E1526; --sage: #98A17E; --sage-shade: #8B9573; --honey: #E3B25A; --honey-shade: #D7A149; --honey-lip: #C9963F;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg-page); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: var(--bg-page); color: var(--text); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+
+/* sky */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.sky .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; will-change: transform; }
+.sky svg, .sky i { position: absolute; }
+.sky i { display: block; border-radius: 50%; background: var(--text); }
+.twinkle { animation: twinkle 5s ease-in-out infinite; }
+.twinkle.b { animation-delay: -1.7s; animation-duration: 6.5s; }
+.twinkle.c { animation-delay: -3.1s; animation-duration: 4.2s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+
+.page { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+
+/* hero */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.hero img { width: 148px; height: 148px; margin-bottom: 4px; }
+h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 800; font-size: clamp(44px, 10vw, 68px); line-height: 1; letter-spacing: -0.01em; }
+.claim { margin: 0; font-size: clamp(18px, 4.4vw, 22px); font-weight: 700; color: var(--text-muted); }
+.what { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--honey); }
+.what span[aria-hidden] { color: var(--line-strong); }
+
+/* projects */
+.workshop { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.workshop .intro { margin: -6px 0 6px; text-align: center; font-size: 15px; color: var(--text-muted); }
+.projects { display: flex; flex-direction: column; gap: 14px; }
+.project { display: grid; grid-template-columns: 196px minmax(0, 1fr); background: var(--bg-raised); border-radius: 22px; overflow: hidden; }
+.project .art { position: relative; background: var(--bg-deep); display: flex; align-items: center; justify-content: center; min-height: 196px; overflow: hidden; }
+.project .art > img { width: 84%; height: auto; }
+.project .body { padding: 22px 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.project .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.project .kind { color: var(--sage); }
+.project .status { display: inline-flex; align-items: center; gap: 7px; color: var(--honey); }
+.project .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--honey); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .project .status::before { animation: none; } }
+.project h3 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 26px; line-height: 1.2; }
+.project h3 .for { display: block; margin-top: 2px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--text-muted); }
+.chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 5px 11px; border-radius: 10px; background: var(--bg-surface); color: var(--text); font-size: 13px; font-weight: 800; }
+.project p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.space .planet { position: absolute; top: 16px; right: 14px; }
+.space .dots i { position: absolute; display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--text); opacity: .8; }
+.space .duo { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; align-items: flex-end; gap: 2px; }
+.follow { align-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 12px; color: var(--sage); font-size: 15px; font-weight: 800; text-decoration: none; }
+.follow:hover { color: var(--text); }
+@media (max-width: 540px) {
+  .project { grid-template-columns: 1fr; }
+  .project .art { min-height: 0; aspect-ratio: 16 / 9; }
+  .project .art > img { width: auto; height: 86%; }
+  .project .body { padding: 18px 20px 22px; }
+}
+
+/* about */
+.about-wrap { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.about { background: var(--bg-raised); border-radius: 22px; padding: 30px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
+.about .people { display: flex; gap: 22px; margin-bottom: 4px; }
+.about .person { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
+.about h2 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 28px; line-height: 1.2; }
+.about p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--text-muted); }
+.about .ai { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.about h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.about h3 svg { flex-shrink: 0; }
+@media (max-width: 480px) { .about { padding: 26px 22px 26px; } .about h2 { font-size: 24px; } }
+
+/* patreon */
+.support { position: relative; width: 100%; background: var(--bg-raised); border-radius: 22px; padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+.support .fellows { position: absolute; right: 26px; top: -61px; display: flex; align-items: flex-end; gap: 2px; }
+.support h2 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.15; padding-right: 0; }
+.support p { margin: 0; color: var(--text-muted); font-size: 17px; line-height: 1.6; }
+.btn-primary { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; margin-top: 8px; padding: 0 24px 5px; border-radius: 16px; background: var(--honey); box-shadow: inset 0 -5px 0 var(--honey-lip); color: var(--night); font-size: 19px; font-weight: 900; text-decoration: none; transition: transform .1s ease, background .1s ease; }
+.btn-primary:hover { background: #E8BC6A; transform: translateY(-1px); }
+.btn-primary:active { background: var(--honey-shade); box-shadow: none; padding-bottom: 0; transform: translateY(1px); }
+.btn-primary svg { flex-shrink: 0; }
+.fine { font-size: 14px !important; color: var(--text-subtle) !important; text-align: center; }
+
+/* links */
+.elsewhere { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); text-align: center; }
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.links a { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 18px 12px 14px; border-radius: 16px; background: var(--bg-raised); text-decoration: none; transition: background .12s ease; }
+.links a:hover { background: var(--bg-surface); }
+.links a:hover .arrow { transform: translateX(3px); color: var(--text); }
+.icon { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--sage); }
+.links .name { display: block; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.links .desc { display: block; font-size: 14px; color: var(--text-subtle); line-height: 1.4; }
+.links .txt { flex: 1; min-width: 0; }
+.arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
+
+footer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 24px 40px; font-size: 13px; color: var(--text-subtle); }
+footer p { margin: 0; }
+.legal { max-width: 460px; font-size: 12px; line-height: 1.5; color: var(--text-subtle); }
+.eu { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; background: var(--bg-raised); color: var(--text); font-size: 14px; font-weight: 800; }
+
+@media (max-width: 640px) { .sky .mid, .sky .layer:last-child { display: none; } }
+@media (max-width: 480px) {
+  .page { padding-top: 44px; gap: 40px; }
+  .hero img { width: 120px; height: 120px; }
+  .support { padding: 30px 22px 24px; }
+  .support .fellows { right: 18px; top: -51px; }
+  .support .fellows svg:first-child { width: 60px; height: 58px; }
+  .support .fellows svg:last-child { width: 46px; height: 45px; }
+  .support h2 { font-size: 26px; }
+}
+
+.legal-page { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 40px 24px 32px; }
+.back { display: inline-flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-radius: 16px; color: var(--text-muted); font-size: 15px; font-weight: 800; text-decoration: none; }
+.back:hover { color: var(--text); background: var(--bg-raised); }
+.legal-title { margin: 40px 0 6px; font-size: clamp(36px, 7vw, 52px); text-align: left; }
+.lede { margin: 0 0 24px; color: var(--text-subtle); font-size: 16px; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.toc a { padding: 10px 14px; border-radius: 14px; background: var(--bg-surface); font-size: 15px; font-weight: 800; text-decoration: none; }
+.toc a:hover { background: var(--line); }
+.doc { background: var(--bg-raised); border-radius: 22px; padding: 32px; margin-bottom: 20px; scroll-margin-top: 24px; }
+.doc h2 { margin: 0 0 6px; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.2; }
+.doc h2 span { display: block; font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--text-subtle); margin-top: 4px; }
+.doc h3 { margin: 26px 0 6px; font-size: 17px; font-weight: 800; }
+.doc p { margin: 0 0 10px; color: var(--text-muted); font-size: 16px; line-height: 1.65; }
+.doc a { color: var(--honey); }
+.doc .note { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--bg-deep); color: var(--text-muted); font-size: 15px; }
+.doc .updated { margin-top: 24px; font-size: 14px; color: var(--text-subtle); }
+footer a { color: var(--text-muted); }
+@media (max-width: 480px) { .doc { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<main class="legal-page">
+  <a class="back" href="index.html">
+    <img src="assets/monogram.svg" alt="" width="56" height="56">
+    <span>Back to Mellow Fellows</span>
+  </a>
+
+  <h1 class="legal-title">Legal notice &amp; Privacy</h1>
+  <p class="lede">Impressum und Datenschutzerklärung</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#impressum">Legal notice (Impressum)</a>
+    <a href="#privacy">Privacy policy (Datenschutz)</a>
+  </nav>
+
+  <section id="impressum" class="doc">
+    <h2>Legal notice <span>Impressum</span></h2>
+    <p class="note">Information pursuant to § 5 DDG.</p>
+
+    <h3>Provider</h3>
+    <p>Konstantin Köppe<br>Dominik König<br>Wolfgang-Griesstätter-Straße 17<br>83404 Ainring<br>Germany</p>
+
+    <h3>Contact</h3>
+    <p>Email: <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a></p>
+
+
+    <h3>Responsible for content</h3>
+    <p>Responsible for content pursuant to § 18 (2) MStV:<br>Konstantin Köppe, address as above.</p>
+
+    <h3>Trademarks</h3>
+    <p>Mass Effect is a trademark of Electronic Arts Inc. Mellow Fellows is not endorsed by or affiliated with EA or its licensors. All other trademarks belong to their respective owners.</p>
+
+    <h3>Links to other websites</h3>
+    <p>This site links to external websites (YouTube, Patreon, Reddit, GitHub). We have no influence on their content, and their operators are solely responsible for it. We checked the linked pages when we added the links and found no illegal content. If we become aware of any infringement, we will remove the link promptly.</p>
+  </section>
+
+  <section id="privacy" class="doc">
+    <h2>Privacy policy <span>Datenschutzerklärung</span></h2>
+    <p class="note">Short version: this site uses no cookies, no analytics, no tracking and no third-party services. Fonts and images are served from our own server. The only personal data processed is what any web server needs to deliver a page.</p>
+
+    <h3>1. Who is responsible</h3>
+    <p>The controller within the meaning of the GDPR is the provider named in the legal notice above. You can reach us at <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a>.</p>
+
+    <h3>2. Hosting and server log files</h3>
+    <p>This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit it, GitHub's servers automatically process information your browser transmits, including your IP address, the date and time of the request and the page requested. This is technically necessary to deliver the website and to keep it secure and stable. We do not have access to these log files ourselves. The legal basis is Art. 6 (1) (f) GDPR (our legitimate interest in a reliable and secure presentation of our website).</p>
+    <p>GitHub may process this data in the USA. GitHub, Inc. is certified under the EU-U.S. Data Privacy Framework, so the transfer is based on the European Commission's adequacy decision (Art. 45 GDPR). For details, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+    <h3>3. Cookies, analytics and tracking</h3>
+    <p>We do not use cookies, analytics tools, tracking pixels or advertising networks.</p>
+
+    <h3>4. Fonts</h3>
+    <p>The fonts used on this site (Fraunces and Nunito) are hosted on our own server. No connection to Google or other font providers is made.</p>
+
+    <h3>5. Links to external platforms</h3>
+    <p>Our pages link to YouTube, Patreon, Reddit and GitHub. These are plain links: no data is sent to these platforms until you click one. Once you do, the respective operator's privacy policy applies.</p>
+
+    <h3>6. Contacting us</h3>
+    <p>If you email us, we process your email address and message to answer your enquiry (Art. 6 (1) (b) or (f) GDPR) and delete them once they are no longer needed, unless statutory retention obligations apply.</p>
+
+    <h3>7. Your rights</h3>
+    <p>You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). To exercise these rights, contact us at the address above. You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the one responsible for your place of residence.</p>
+
+    <p class="updated">Last updated: 18 December 2026</p>
+  </section>
+</main>
+
+<footer>
+  <p class="copy">© 2026 Mellow Fellows · <a href="index.html">Home</a></p>
+</footer>
+
+</body>
+</html>

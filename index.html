@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mellow Fellows — Making fun things to play</title>
+<meta name="description" content="Two friends making original games and mods. Find us on YouTube, Reddit and GitHub, and support us on Patreon.">
+<meta name="theme-color" content="#0E1526">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mellow-fellows.eu/">
+<link rel="canonical" href="https://www.mellow-fellows.eu/">
+<meta property="og:title" content="Mellow Fellows">
+<meta property="og:description" content="Making fun things to play. Original games and mods.">
+<meta property="og:image" content="https://www.mellow-fellows.eu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --bg-deep: #0A101D; --bg-page: #0E1526; --bg-raised: #161F33; --bg-surface: #1D273E;
+  --line: #2A3550; --line-strong: #5E6A88;
+  --text: #FBEBCD; --text-muted: #B7B0A0; --text-subtle: #948F7E;
+  --night: #0E1526; --sage: #98A17E; --sage-shade: #8B9573; --honey: #E3B25A; --honey-shade: #D7A149; --honey-lip: #C9963F;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg-page); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: var(--bg-page); color: var(--text); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+
+/* sky */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.sky .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; will-change: transform; }
+.sky svg, .sky i { position: absolute; }
+.sky i { display: block; border-radius: 50%; background: var(--text); }
+.twinkle { animation: twinkle 5s ease-in-out infinite; }
+.twinkle.b { animation-delay: -1.7s; animation-duration: 6.5s; }
+.twinkle.c { animation-delay: -3.1s; animation-duration: 4.2s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+
+.page { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+
+/* hero */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.hero img { width: 148px; height: 148px; margin-bottom: 4px; }
+h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 800; font-size: clamp(44px, 10vw, 68px); line-height: 1; letter-spacing: -0.01em; }
+.claim { margin: 0; font-size: clamp(18px, 4.4vw, 22px); font-weight: 700; color: var(--text-muted); }
+.what { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--honey); }
+.what span[aria-hidden] { color: var(--line-strong); }
+
+/* projects */
+.workshop { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.workshop .intro { margin: -6px 0 6px; text-align: center; font-size: 15px; color: var(--text-muted); }
+.projects { display: flex; flex-direction: column; gap: 14px; }
+.project { display: grid; grid-template-columns: 196px minmax(0, 1fr); background: var(--bg-raised); border-radius: 22px; overflow: hidden; }
+.project .art { position: relative; background: var(--bg-deep); display: flex; align-items: center; justify-content: center; min-height: 196px; overflow: hidden; }
+.project .art > img { width: 84%; height: auto; }
+.project .body { padding: 22px 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.project .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.project .kind { color: var(--sage); }
+.project .status { display: inline-flex; align-items: center; gap: 7px; color: var(--honey); }
+.project .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--honey); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .project .status::before { animation: none; } }
+.project h3 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 26px; line-height: 1.2; }
+.project h3 .for { display: block; margin-top: 2px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--text-muted); }
+.chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 5px 11px; border-radius: 10px; background: var(--bg-surface); color: var(--text); font-size: 13px; font-weight: 800; }
+.project p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.space .planet { position: absolute; top: 16px; right: 14px; }
+.space .dots i { position: absolute; display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--text); opacity: .8; }
+.space .duo { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; align-items: flex-end; gap: 2px; }
+.follow { align-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 12px; color: var(--sage); font-size: 15px; font-weight: 800; text-decoration: none; }
+.follow:hover { color: var(--text); }
+@media (max-width: 540px) {
+  .project { grid-template-columns: 1fr; }
+  .project .art { min-height: 0; aspect-ratio: 16 / 9; }
+  .project .art > img { width: auto; height: 86%; }
+  .project .body { padding: 18px 20px 22px; }
+}
+
+/* about */
+.about-wrap { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.about { background: var(--bg-raised); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+.about h2 { margin: 0; text-align: center; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.2; }
+.about .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.about .person { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 12px 18px; border-radius: 18px; background: var(--bg-surface); text-align: center; }
+.about .person svg { margin-bottom: 8px; }
+.about .person .n { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 22px; line-height: 1.2; }
+.about .person .r { font-size: 13px; font-weight: 700; color: var(--text-subtle); }
+.about > p { margin: 0; text-align: center; font-size: 16px; line-height: 1.65; color: var(--text-muted); text-wrap: pretty; }
+.about .ai { padding: 20px 22px; border-radius: 16px; background: var(--bg-deep); display: flex; flex-direction: column; gap: 8px; }
+.about .ai p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-muted); }
+.about h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.about h3 svg { flex-shrink: 0; }
+@media (max-width: 480px) { .about { padding: 26px 18px; } .about h2 { font-size: 26px; } .about .person { padding: 18px 8px 14px; } }
+
+/* patreon */
+.support { position: relative; width: 100%; background: var(--bg-raised); border-radius: 22px; padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+.support .fellows { position: absolute; right: 26px; top: -61px; display: flex; align-items: flex-end; gap: 2px; }
+.support h2 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.15; padding-right: 0; }
+.support p { margin: 0; color: var(--text-muted); font-size: 17px; line-height: 1.6; }
+.btn-primary { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; margin-top: 8px; padding: 0 24px 5px; border-radius: 16px; background: var(--honey); box-shadow: inset 0 -5px 0 var(--honey-lip); color: var(--night); font-size: 19px; font-weight: 900; text-decoration: none; transition: transform .1s ease, background .1s ease; }
+.btn-primary:hover { background: #E8BC6A; transform: translateY(-1px); }
+.btn-primary:active { background: var(--honey-shade); box-shadow: none; padding-bottom: 0; transform: translateY(1px); }
+.btn-primary svg { flex-shrink: 0; }
+.fine { font-size: 14px !important; color: var(--text-subtle) !important; text-align: center; }
+
+/* links */
+.elsewhere { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); text-align: center; }
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.links a { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 18px 12px 14px; border-radius: 16px; background: var(--bg-raised); text-decoration: none; transition: background .12s ease; }
+.links a:hover { background: var(--bg-surface); }
+.links a:hover .arrow { transform: translateX(3px); color: var(--text); }
+.icon { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--sage); }
+.links .name { display: block; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.links .desc { display: block; font-size: 14px; color: var(--text-subtle); line-height: 1.4; }
+.links .txt { flex: 1; min-width: 0; }
+.arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
+
+footer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 24px 40px; font-size: 13px; color: var(--text-subtle); }
+footer p { margin: 0; }
+.footlink { color: var(--text-muted); font-weight: 700; text-underline-offset: 3px; }
+.footlink:hover { color: var(--text); }
+.legal { max-width: 460px; font-size: 12px; line-height: 1.5; color: var(--text-subtle); }
+.eu { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; background: var(--bg-raised); color: var(--text); font-size: 14px; font-weight: 800; }
+
+@media (max-width: 640px) { .sky .mid, .sky .layer:last-child { display: none; } }
+@media (max-width: 480px) {
+  .page { padding-top: 44px; gap: 40px; }
+  .hero img { width: 120px; height: 120px; }
+  .support { padding: 30px 22px 24px; }
+  .support .fellows { right: 18px; top: -51px; }
+  .support .fellows svg:first-child { width: 60px; height: 58px; }
+  .support .fellows svg:last-child { width: 46px; height: 45px; }
+  .support h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+<div class="layer" data-speed="0.08">
+<svg class="twinkle" style="left:5.9%;top:64.1%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:74.4%;top:57.5%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle b" style="left:4.2%;top:41.6%" width="7" height="7" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:13.0%;top:81.2%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle c mid" style="left:87.8%;top:57.6%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:81.9%;top:95.7%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle mid" style="left:75.3%;top:41.7%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:10.0%;top:80.2%" width="7" height="7" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle b mid" style="left:16.9%;top:19.2%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:73.6%;top:6.8%" width="7" height="7" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle c mid" style="left:15.8%;top:76.4%" width="9" height="9" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:83.3%;top:30.1%" width="7" height="7" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle mid" style="left:78.1%;top:56.7%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:10.9%;top:44.5%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle b mid" style="left:75.0%;top:41.6%" width="8" height="8" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:14.7%;top:4.8%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle c mid" style="left:86.3%;top:85.9%" width="8" height="8" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:11.1%;top:49.2%" width="9" height="9" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle" style="left:4.4%;top:27.2%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:20.2%;top:63.8%" width="9" height="9" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle b mid" style="left:12.0%;top:65.9%" width="6" height="6" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:80.9%;top:60.3%" width="9" height="9" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<i class="mid" style="left:22.0%;top:13.5%;width:3px;height:3px"></i>
+<i class="mid" style="left:12.2%;top:85.5%;width:3px;height:3px"></i>
+<i class="mid" style="left:13.7%;top:54.3%;width:3px;height:3px"></i>
+<i class="mid" style="left:92.5%;top:84.8%;width:3px;height:3px"></i>
+<i class="mid" style="left:12.8%;top:35.8%;width:3px;height:3px"></i>
+<i style="left:95.9%;top:15.6%;width:3px;height:3px"></i>
+<i class="mid" style="left:8.0%;top:23.6%;width:3px;height:3px"></i>
+<i class="mid" style="left:17.3%;top:26.5%;width:3px;height:3px"></i>
+<i class="mid" style="left:12.9%;top:36.8%;width:3px;height:3px"></i>
+<i style="left:95.8%;top:68.0%;width:3px;height:3px"></i>
+<i class="mid" style="left:87.4%;top:66.6%;width:3px;height:3px"></i>
+</div>
+<div class="layer" data-speed="0.22">
+<svg class="twinkle mid" style="left:25.4%;top:76.7%" width="16" height="16" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:86.0%;top:39.6%" width="13" height="13" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle b mid" style="left:18.5%;top:7.0%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:83.0%;top:11.7%" width="14" height="14" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle c" style="left:2.0%;top:15.7%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:87.3%;top:7.8%" width="11" height="11" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class="twinkle mid" style="left:75.7%;top:25.5%" width="12" height="12" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:83.9%;top:12.2%" width="13" height="13" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle b mid" style="left:83.6%;top:47.9%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:21.5%;top:72.8%" width="13" height="13" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class="twinkle c mid" style="left:76.0%;top:3.2%" width="14" height="14" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:19.9%;top:89.7%" width="16" height="16" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class="twinkle" style="left:96.5%;top:84.7%" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<svg class=" mid" style="left:85.0%;top:89.1%" width="12" height="12" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle b mid" style="left:85.3%;top:76.6%" width="12" height="12" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:87.3%;top:77.5%" width="16" height="16" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#FBEBCD"/></svg>
+<i class="mid" style="left:92.2%;top:80.4%;width:3px;height:3px"></i>
+<i class="mid" style="left:77.7%;top:51.2%;width:3px;height:3px"></i>
+<i style="left:2.8%;top:3.7%;width:3px;height:3px"></i>
+<i class="mid" style="left:8.7%;top:68.2%;width:3px;height:3px"></i>
+<i class="mid" style="left:83.2%;top:91.9%;width:3px;height:3px"></i>
+<i style="left:95.9%;top:36.4%;width:3px;height:3px"></i>
+<i class="mid" style="left:7.9%;top:20.1%;width:3px;height:3px"></i>
+<i class="mid" style="left:18.2%;top:88.3%;width:3px;height:3px"></i>
+</div>
+<div class="layer" data-speed="0.42">
+<svg class="twinkle mid" style="left:84.0%;top:64.3%" width="30" height="30" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:92.9%;top:12.6%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle b mid" style="left:90.8%;top:47.4%" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:18.5%;top:9.4%" width="29" height="29" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class="twinkle c mid" style="left:12.4%;top:92.8%" width="29" height="29" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class=" mid" style="left:27.8%;top:3.7%" width="27" height="27" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class="twinkle mid" style="left:92.2%;top:15.2%" width="27" height="27" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<svg class=" mid" style="left:88.4%;top:35.0%" width="26" height="26" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#98A17E"/></svg>
+<svg class="twinkle b mid" style="left:72.5%;top:78.5%" width="29" height="29" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>
+<i class="mid" style="left:85.2%;top:91.6%;width:4px;height:4px"></i>
+<i class="mid" style="left:24.7%;top:81.1%;width:4px;height:4px"></i>
+<i class="mid" style="left:8.5%;top:29.4%;width:4px;height:4px"></i>
+<i class="mid" style="left:17.2%;top:26.2%;width:4px;height:4px"></i>
+</div>
+
+</div>
+
+<main class="page">
+  <header class="hero">
+    <img src="assets/monogram.svg" alt="" width="148" height="148">
+    <h1>Mellow Fellows</h1>
+    <p class="claim">Making fun things to play.</p>
+    <p class="what"><span>Original games</span><span aria-hidden="true">•</span><span>Mods</span></p>
+  </header>
+
+  <section class="support" aria-labelledby="support-title">
+    <div class="fellows" aria-hidden="true">
+      <svg width="76" height="74" viewBox="436 652 248 240"><defs><clipPath id="fs"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#98A17E"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#8B9573" clip-path="url(#fs)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg>
+      <svg width="58" height="56" viewBox="436 652 248 240"><defs><clipPath id="fh"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#E3B25A"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#D7A149" clip-path="url(#fh)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg>
+    </div>
+    <h2 id="support-title">Like what we make?</h2>
+    <p>If something we made brightened your day, a few euros a month on Patreon buys us more evenings to make the next thing.</p>
+    <a class="btn-primary" href="https://www.patreon.com/cw/MellowFellows">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.7 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5 21 5 22.8 8.7 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>
+      Support us on Patreon
+    </a>
+    <p class="fine">Think of it as a tip jar for the fellows.</p>
+  </section>
+
+  <section class="workshop" aria-labelledby="workshop-title">
+    <p class="label" id="workshop-title">In the workshop</p>
+    <p class="intro">What we're building right now.</p>
+    <div class="projects">
+      <article class="project">
+        <div class="art space" aria-hidden="true">
+          <svg class="planet" width="64" height="64" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="30" ry="8" fill="none" stroke="#5E6A88" stroke-width="3" transform="rotate(-18 32 34)"/><circle cx="32" cy="32" r="16" fill="#E3B25A"/><path d="M16.5 36a16 16 0 0 0 31 0" fill="#D7A149"/><path d="M5 43 Q32 38 59 25" fill="none" stroke="#5E6A88" stroke-width="3" stroke-linecap="round" transform="rotate(0)"/></svg>
+          <div class="dots"><i style="left:14%;top:16%"></i><i style="left:30%;top:34%"></i><i style="left:52%;top:12%"></i><i style="left:12%;top:58%"></i><i style="left:86%;top:62%"></i><i style="left:44%;top:46%;width:2px;height:2px"></i></div>
+          <div class="duo"><svg width="66" height="64" viewBox="436 652 248 240"><defs><clipPath id="p1"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#98A17E"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#8B9573" clip-path="url(#p1)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg><svg width="52" height="50" viewBox="436 652 248 240"><defs><clipPath id="p2"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#E3B25A"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#D7A149" clip-path="url(#p2)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span class="kind">Co-op mod</span><span class="status">In development</span></div>
+          <h3>Mass Effect: Legendary&nbsp;Edition <span class="for">The full campaign, in co-op</span></h3>
+          <p>Play the whole story together, start to finish: one of you is Shepard, the other takes control of a squadmate. Starting with the first game.</p>
+          <ul class="chips"><li>Full story</li><li>2 players</li><li>Online co-op</li></ul>
+        </div>
+      </article>
+      <article class="project">
+        <div class="art"><img src="assets/chaos-td.svg" alt="Chaos TD logo" width="200" height="200"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Original game</span><span class="status">In development</span></div>
+          <h3>Chaos TD</h3>
+          <p>Our first game of our own: a tower defense where things get gloriously out of hand.</p>
+        </div>
+      </article>
+    </div>
+    <a class="follow" href="https://www.youtube.com/@MellowFellowsOfficial">Follow along on YouTube <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="about-wrap" aria-labelledby="about-title">
+    <p class="label">Who we are</p>
+    <div class="about">
+      <h2 id="about-title">Meet the fellows</h2>
+      <div class="people">
+        <div class="person"><span aria-hidden="true"><svg width="72" height="70" viewBox="436 652 248 240"><defs><clipPath id="a1"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#98A17E"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#8B9573" clip-path="url(#a1)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg></span><span class="n">Konstantin</span><span class="r">15+ years in software</span></div>
+        <div class="person"><span aria-hidden="true"><svg width="72" height="70" viewBox="436 652 248 240"><defs><clipPath id="a2"><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z"/></clipPath></defs><path d="M560 668C618 668 652 706 662 760C670 802 680 828 668 850C654 874 608 880 560 880C512 880 466 874 452 850C440 828 450 802 458 760C468 706 502 668 560 668Z" fill="#E3B25A"/><path d="M420 640H562C498 670 474 736 478 800C481 846 504 872 540 900H420Z" fill="#D7A149" clip-path="url(#a2)"/><path d="M562.98 808.74C566.95 808.09 572.88 805.60 576.50 803.06C577.39 802.44 579.21 800.83 580.53 799.50C583.61 796.39 584.75 794.30 584.75 791.77C584.75 788.53 582.59 786.24 579.52 786.26C577.73 786.26 576.42 786.86 574.36 788.61C571.37 791.15 567.60 793.04 563.50 794.06C560.66 794.77 554.85 794.81 551.88 794.15C549.22 793.55 545.80 792.26 543.17 790.87C539.57 788.95 537.30 789.11 535.27 791.41C532.76 794.26 533.48 797.75 537.31 801.41C539.30 803.31 540.51 804.13 543.68 805.72C547.60 807.68 549.60 808.26 555.38 809.10C556.47 809.26 561.12 809.04 562.98 808.74ZM518.75 775.34C521.73 774.36 524.60 771.69 526.22 768.40C528.76 763.24 528.77 755.58 526.25 749.05C524.16 743.62 520.17 740.11 515.41 739.50C506.61 738.39 500.43 745.50 500.41 756.75C500.40 765.13 503.65 771.95 508.94 774.60C511.81 776.04 515.74 776.34 518.75 775.34ZM601.09 768.86C608.18 767.04 611.67 761.39 611.59 751.88C611.50 741.37 607.48 734.49 600.34 732.63C594.88 731.20 588.83 734.25 586.32 739.69C583.36 746.10 583.59 755.23 586.90 762.17C589.42 767.48 595.43 770.31 601.09 768.86Z" fill="#0E1526"/></svg></span><span class="n">Dominik</span><span class="r">15+ years in software</span></div>
+      </div>
+      <p>We've both been building software professionally for more than 15 years. Mellow Fellows is where we put that experience into making fun things to play.</p>
+      <div class="ai">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#E3B25A"/></svg>And yes, we use AI</h3>
+        <p>It's one of our tools, like an engine or a code editor. It doesn't do the thinking for us: the ideas, the decisions and the care that goes into everything we make are ours. It simply lets two people do more with the time we have.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="elsewhere" aria-labelledby="elsewhere-title">
+    <p class="label" id="elsewhere-title">Find us elsewhere</p>
+    <ul class="links">
+      <li>
+        <a href="https://www.youtube.com/@MellowFellowsOfficial">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
+          <span class="txt"><span class="name">YouTube</span><span class="desc">Videos, trailers and behind the scenes</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.reddit.com/user/TheMellowFellows/">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></span>
+          <span class="txt"><span class="name">Reddit</span><span class="desc">News, releases and chatting with us</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/mellow-fellows">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+          <span class="txt"><span class="name">GitHub</span><span class="desc">Source code for our mods and tools</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</main>
+
+<footer>
+  <p class="eu"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><symbol id="eu-s" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></symbol></defs><g fill="#E3B25A"><use href="#eu-s" x="13.40" y="2.40" width="5.2" height="5.2"/><use href="#eu-s" x="18.90" y="3.87" width="5.2" height="5.2"/><use href="#eu-s" x="22.93" y="7.90" width="5.2" height="5.2"/><use href="#eu-s" x="24.40" y="13.40" width="5.2" height="5.2"/><use href="#eu-s" x="22.93" y="18.90" width="5.2" height="5.2"/><use href="#eu-s" x="18.90" y="22.93" width="5.2" height="5.2"/><use href="#eu-s" x="13.40" y="24.40" width="5.2" height="5.2"/><use href="#eu-s" x="7.90" y="22.93" width="5.2" height="5.2"/><use href="#eu-s" x="3.87" y="18.90" width="5.2" height="5.2"/><use href="#eu-s" x="2.40" y="13.40" width="5.2" height="5.2"/><use href="#eu-s" x="3.87" y="7.90" width="5.2" height="5.2"/><use href="#eu-s" x="7.90" y="3.87" width="5.2" height="5.2"/></g></svg><span>Proudly made in Europe</span></p>
+  <p class="copy">© 2026 Mellow Fellows · Made with care, at our own pace.</p>
+  <p class="copy"><a href="legal.html" class="footlink">Legal notice &amp; Privacy</a></p>
+  <p class="legal">Mass Effect is a trademark of Electronic Arts Inc. Mellow Fellows is not endorsed by or affiliated with EA or its licensors.</p>
+</footer>
+
+<script>
+// Star parallax: three layers drift at different speeds while scrolling.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layers = Array.prototype.slice.call(document.querySelectorAll('.sky .layer'));
+  var ticking = false;
+  function size() {
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    layers.forEach(function (l) { l.style.height = (window.innerHeight + max * l.dataset.speed) + 'px'; });
+    move();
+  }
+  function move() {
+    var y = window.scrollY;
+    layers.forEach(function (l) { l.style.transform = 'translate3d(0,' + (-y * l.dataset.speed).toFixed(1) + 'px,0)'; });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  window.addEventListener('resize', size);
+  window.addEventListener('load', size);
+  size();
+})();
+</script>
+</body>
+</html>
