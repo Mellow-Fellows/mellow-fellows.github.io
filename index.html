@@ -356,10 +356,7 @@ footer p { margin: 0; }
     <form id="contact-form">
       <h2 id="contact-title">Say hello</h2>
       <p class="intro">Questions, bug reports, ideas or just a nice word: we read everything.</p>
-      <div class="row">
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Topic<select name="topic"><option>General</option><option>ME-Coop mod</option><option>Chaos TD</option><option>Bug report</option><option>Press &amp; business</option></select></label>
-      </div>
+      <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Message<textarea name="message" required></textarea></label>
       <button class="btn-primary" type="submit">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
@@ -382,7 +379,7 @@ footer p { margin: 0; }
 document.getElementById('contact-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
-  var subject = '[' + f.topic.value + '] Message from ' + f.name.value.trim();
+  var subject = 'Message from ' + f.name.value.trim();
   var body = f.message.value.trim() + '\n\n- ' + f.name.value.trim();
   window.location.href = 'mailto:mail@mellow-fellows.eu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });
