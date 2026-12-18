@@ -75,7 +75,16 @@ h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT
 .project h3 .for { display: block; margin-top: 2px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--text-muted); }
 .chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { padding: 5px 11px; border-radius: 10px; background: var(--bg-surface); color: var(--text); font-size: 13px; font-weight: 800; }
+.progress { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.progress li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; border: 1px solid; font-size: 13px; font-weight: 700; color: var(--text); }
+.progress li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.progress b { font-weight: 900; }
+.progress .done { border-color: #98A17E66; } .progress .done::before, .progress .done b { color: var(--sage); background: none; }
+.progress .wip { border-color: #E3B25A66; } .progress .wip b { color: var(--honey); }
+.progress .next { border-color: #5E6A8866; color: var(--text-subtle); } .progress .next b { color: var(--line-strong); }
+.progress .done::before { background: var(--sage); } .progress .wip::before { background: var(--honey); } .progress .next::before { background: var(--line-strong); }
 .project p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.ribbon { position: absolute; top: 30px; left: -46px; width: 190px; padding: 6px 0; transform: rotate(-45deg); background: var(--honey); box-shadow: inset 0 -3px 0 var(--honey-lip); color: var(--night); text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
 .space .planet { position: absolute; top: 16px; right: 14px; }
 .space .dots i { position: absolute; display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--text); opacity: .8; }
 .space .duo { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; align-items: flex-end; gap: 2px; }
@@ -127,6 +136,21 @@ h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT
 .links .desc { display: block; font-size: 14px; color: var(--text-subtle); line-height: 1.4; }
 .links .txt { flex: 1; min-width: 0; }
 .arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
+
+/* contact */
+.contact { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.contact form { background: var(--bg-raised); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.contact h2 { margin: 0; text-align: center; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.2; }
+.contact .intro { margin: -4px 0 4px; text-align: center; font-size: 15px; color: var(--text-muted); }
+.contact label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text-muted); }
+.contact input, .contact select, .contact textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
+.contact input, .contact select { height: 50px; }
+.contact textarea { min-height: 130px; resize: vertical; }
+.contact input:focus, .contact select:focus, .contact textarea:focus { outline: none; border-color: var(--sage); }
+.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.contact button { border: 0; cursor: pointer; font-family: inherit; }
+.contact .fine a { color: var(--text-muted); }
+@media (max-width: 480px) { .contact form { padding: 24px 18px; } .contact .row { grid-template-columns: 1fr; } .contact h2 { font-size: 26px; } }
 
 footer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 24px 40px; font-size: 13px; color: var(--text-subtle); }
 footer p { margin: 0; }
@@ -264,14 +288,15 @@ footer p { margin: 0; }
         <div class="body">
           <div class="meta"><span class="kind">Co-op mod</span><span class="status">In development</span></div>
           <h3>Mass Effect: Legendary&nbsp;Edition <span class="for">The full campaign, in co-op</span></h3>
-          <p>Play the whole story together, start to finish: one of you is Shepard, the other takes control of a squadmate. Starting with the first game.</p>
-          <ul class="chips"><li>Full story</li><li>2 players</li><li>Online co-op</li></ul>
+          <p>Play the whole story together, start to finish: one of you is Shepard, the others take control of squadmates.</p>
+          <ul class="chips"><li>Full story</li><li>2–3 players</li><li>Online + LAN co-op</li></ul>
+          <ul class="progress" aria-label="Progress per game"><li class="done"><b>ME1</b> Playable</li><li class="wip"><b>ME2</b> In progress</li><li class="next"><b>ME3</b> Up next</li></ul>
         </div>
       </article>
       <article class="project">
-        <div class="art"><img src="assets/chaos-td.svg" alt="Chaos TD logo" width="200" height="200"></div>
+        <div class="art"><img src="assets/chaos-td.svg" alt="Chaos TD logo" width="200" height="200"><span class="ribbon">Coming soon</span></div>
         <div class="body">
-          <div class="meta"><span class="kind">Original game</span><span class="status">In development</span></div>
+          <div class="meta"><span class="kind">Original game</span><span class="status">Coming soon</span></div>
           <h3>Chaos TD</h3>
           <p>Our first game of our own: a tower defense where things get gloriously out of hand.</p>
         </div>
@@ -322,6 +347,24 @@ footer p { margin: 0; }
       </li>
     </ul>
   </nav>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <p class="label">Get in touch</p>
+    <form id="contact-form">
+      <h2 id="contact-title">Say hello</h2>
+      <p class="intro">Questions, bug reports, ideas or just a nice word: we read everything.</p>
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Topic<select name="topic"><option>General</option><option>ME-Coop mod</option><option>Chaos TD</option><option>Bug report</option><option>Press &amp; business</option></select></label>
+      </div>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn-primary" type="submit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+        Write us an email
+      </button>
+      <p class="fine">Opens your email app with your message filled in. Or write to <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a> directly.</p>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -331,6 +374,16 @@ footer p { margin: 0; }
   <p class="legal">Mass Effect is a trademark of Electronic Arts Inc. Mellow Fellows is not endorsed by or affiliated with EA or its licensors.</p>
 </footer>
 
+<script>
+// Contact form: no server, it just opens the visitor's email app with everything filled in.
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var subject = '[' + f.topic.value + '] Message from ' + f.name.value.trim();
+  var body = f.message.value.trim() + '\n\n- ' + f.name.value.trim();
+  window.location.href = 'mailto:mail@mellow-fellows.eu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
 <script>
 // Star parallax: three layers drift at different speeds while scrolling.
 (function () {
