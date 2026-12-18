@@ -115,6 +115,13 @@ h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT
 .arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
 
 /* contact form */
+.contact-box { margin-top: 12px; border-radius: 16px; background: var(--bg-deep); }
+.contact-box summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; font-weight: 800; color: var(--text); }
+.contact-box summary::-webkit-details-marker { display: none; }
+.contact-box summary::after { content: ""; width: 9px; height: 9px; border-right: 2.5px solid var(--sage); border-bottom: 2.5px solid var(--sage); transform: rotate(45deg) translateY(-3px); transition: transform .15s ease; }
+.contact-box[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.contact-box summary:hover { color: var(--honey); }
+.contact-box .contact { margin-top: 0; padding-top: 4px; }
 .contact { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 20px; border-radius: 16px; background: var(--bg-deep); }
 .contact label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text-muted); }
 .contact input, .contact textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
@@ -184,7 +191,9 @@ footer a { color: var(--text-muted); }
 
     <h3>Contact</h3>
     <p>Email: <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a></p>
-    <form class="contact" id="contact">
+    <details class="contact-box" id="contact">
+    <summary>Use our contact form</summary>
+    <form class="contact" id="contact-form">
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Message<textarea name="message" required></textarea></label>
       <button class="btn-primary" type="submit">
@@ -193,10 +202,11 @@ footer a { color: var(--text-muted); }
       </button>
       <p class="fine">Opens your email app with your message filled in.</p>
     </form>
+    </details>
 
 
     <h3>Responsible for content</h3>
-    <p>Responsible for content pursuant to § 18 (2) MStV:<br>Konstantin Köppe, address as above.</p>
+    <p>Responsible for content pursuant to § 18 (2) MStV:<br>Konstantin Köppe &amp; Dominik König, address as above.</p>
 
     <h3>Trademarks</h3>
     <p>Mass Effect is a trademark of Electronic Arts Inc. Mellow Fellows is not endorsed by or affiliated with EA or its licensors. All other trademarks belong to their respective owners.</p>
@@ -242,7 +252,8 @@ footer a { color: var(--text-muted); }
 
 <script>
 // Contact form: no server, it just opens the visitor's email app with everything filled in.
-document.getElementById('contact').addEventListener('submit', function (e) {
+if (location.hash === '#contact') document.getElementById('contact').open = true;
+document.getElementById('contact-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
   var subject = 'Message from ' + f.name.value.trim();
