@@ -139,21 +139,6 @@ h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT
 .links .txt { flex: 1; min-width: 0; }
 .arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
 
-/* contact */
-.contact { width: 100%; display: flex; flex-direction: column; gap: 14px; }
-.contact form { background: var(--bg-raised); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
-.contact h2 { margin: 0; text-align: center; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 700; font-size: 30px; line-height: 1.2; }
-.contact .intro { margin: -4px 0 4px; text-align: center; font-size: 15px; color: var(--text-muted); }
-.contact label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text-muted); }
-.contact input, .contact select, .contact textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
-.contact input, .contact select { height: 50px; }
-.contact textarea { min-height: 130px; resize: vertical; }
-.contact input:focus, .contact select:focus, .contact textarea:focus { outline: none; border-color: var(--sage); }
-.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.contact button { border: 0; cursor: pointer; font-family: inherit; }
-.contact .fine a { color: var(--text-muted); }
-@media (max-width: 480px) { .contact form { padding: 24px 18px; } .contact .row { grid-template-columns: 1fr; } .contact h2 { font-size: 26px; } }
-
 footer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 24px 40px; font-size: 13px; color: var(--text-subtle); }
 footer p { margin: 0; }
 .footlink { color: var(--text-muted); font-weight: 700; text-underline-offset: 3px; }
@@ -351,20 +336,6 @@ footer p { margin: 0; }
     </ul>
   </nav>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <p class="label">Get in touch</p>
-    <form id="contact-form">
-      <h2 id="contact-title">Say hello</h2>
-      <p class="intro">Questions, bug reports, ideas or just a nice word: we read everything.</p>
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Message<textarea name="message" required></textarea></label>
-      <button class="btn-primary" type="submit">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
-        Write us an email
-      </button>
-      <p class="fine">Opens your email app with your message filled in. Or write to <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a> directly.</p>
-    </form>
-  </section>
 </main>
 
 <footer>
@@ -374,16 +345,6 @@ footer p { margin: 0; }
   <p class="legal">Mass Effect is a trademark of Electronic Arts Inc. Mellow Fellows is not endorsed by or affiliated with EA or its licensors.</p>
 </footer>
 
-<script>
-// Contact form: no server, it just opens the visitor's email app with everything filled in.
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var subject = 'Message from ' + f.name.value.trim();
-  var body = f.message.value.trim() + '\n\n- ' + f.name.value.trim();
-  window.location.href = 'mailto:mail@mellow-fellows.eu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-});
-</script>
 <script>
 // Star parallax: three layers drift at different speeds while scrolling.
 (function () {

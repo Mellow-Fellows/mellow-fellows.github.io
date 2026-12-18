@@ -114,6 +114,16 @@ h1 { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT
 .links .txt { flex: 1; min-width: 0; }
 .arrow { color: var(--text-subtle); transition: transform .12s ease, color .12s ease; }
 
+/* contact form */
+.contact { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 20px; border-radius: 16px; background: var(--bg-deep); }
+.contact label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text-muted); }
+.contact input, .contact textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
+.contact input { height: 50px; }
+.contact textarea { min-height: 130px; resize: vertical; }
+.contact input:focus, .contact textarea:focus { outline: none; border-color: var(--sage); }
+.contact button { border: 0; cursor: pointer; font-family: inherit; margin-top: 4px; }
+.contact .fine { margin: 0; }
+
 footer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 8px 24px 40px; font-size: 13px; color: var(--text-subtle); }
 footer p { margin: 0; }
 .legal { max-width: 460px; font-size: 12px; line-height: 1.5; color: var(--text-subtle); }
@@ -173,7 +183,16 @@ footer a { color: var(--text-muted); }
     <p>Konstantin Köppe &amp; Dominik König<br>Wolfgang-Griesstätter-Straße 17<br>83404 Ainring<br>Germany</p>
 
     <h3>Contact</h3>
-    <p>Email: <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a><br>Contact form: <a href="index.html#contact">mellow-fellows.eu/#contact</a></p>
+    <p>Email: <a href="mailto:mail@mellow-fellows.eu">mail@mellow-fellows.eu</a></p>
+    <form class="contact" id="contact">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn-primary" type="submit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+        Write us an email
+      </button>
+      <p class="fine">Opens your email app with your message filled in.</p>
+    </form>
 
 
     <h3>Responsible for content</h3>
@@ -208,7 +227,7 @@ footer a { color: var(--text-muted); }
 
     <h3>6. Contacting us</h3>
     <p>If you email us, we process your email address and message to answer your enquiry (Art. 6 (1) (b) or (f) GDPR) and delete them once they are no longer needed, unless statutory retention obligations apply.</p>
-    <p>The contact form on our home page does not send anything itself and stores nothing: it only opens your own email app with your message pre-filled. Nothing is transmitted until you send that email.</p>
+    <p>The contact form on this page does not send anything itself and stores nothing: it only opens your own email app with your message pre-filled. Nothing is transmitted until you send that email.</p>
 
     <h3>7. Your rights</h3>
     <p>You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). To exercise these rights, contact us at the address above. You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the one responsible for your place of residence.</p>
@@ -221,5 +240,15 @@ footer a { color: var(--text-muted); }
   <p class="copy">© 2026 Mellow Fellows · <a href="index.html">Home</a></p>
 </footer>
 
+<script>
+// Contact form: no server, it just opens the visitor's email app with everything filled in.
+document.getElementById('contact').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var subject = 'Message from ' + f.name.value.trim();
+  var body = f.message.value.trim() + '\n\n- ' + f.name.value.trim();
+  window.location.href = 'mailto:mail@mellow-fellows.eu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
 </body>
 </html>
